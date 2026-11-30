@@ -261,34 +261,34 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-s
         <button class="toggle" id="cmpClear" type="button"><span>Clear Selection</span></button>
       </div>
       <div class="vs-panel" id="vsPanel" aria-live="polite" hidden></div>
-      <p class="fine">Figures are after Round 21 (Las Vegas). Head-to-heads show teammates only. Part-time drivers are not listed.</p>
+      <p class="fine">Figures are after Round 22 (Qatar). Head-to-heads show teammates only. Part-time drivers are not listed.</p>
     </div>
     <script>
     window.addEventListener("load", function(){
       const P = window.PODS || {}, stat = {};
       Object.values(P).forEach(t => t.forEach((n, i) => { const s = stat[n] || (stat[n] = {w:0, p:0}); s.p++; if (i === 0) s.w++; }));
       const col = {"McLaren":"#ff8000","Mercedes":"#00d2be","Red Bull Racing":"#3671c6","Ferrari":"#e8002d","Williams":"#005aff","Racing Bulls":"#6692ff","Aston Martin":"#229971","Haas":"#b6babd","Audi":"#f50537","Alpine":"#ff87bc","Cadillac":"#9a9aa8"};
-      // name, number, team, points, points finishes, retirements (all after Round 21)
+      // name, number, team, points, points finishes, retirements (all after Round 22)
       const drivers = [
-        ["Kimi Antonelli",12,"Mercedes",402,19,1],["Max Verstappen",3,"Red Bull Racing",304,17,4],["Lewis Hamilton",44,"Ferrari",267,20,1],
-        ["George Russell",63,"Mercedes",264,17,3],["Lando Norris",1,"McLaren",264,17,4],["Charles Leclerc",16,"Ferrari",250,18,3],
-        ["Oscar Piastri",81,"McLaren",167,14,3],["Isack Hadjar",6,"Red Bull Racing",122,14,2],["Liam Lawson",30,"Racing Bulls",89,15,1],
-        ["Pierre Gasly",10,"Alpine",52,11,2],["Arvid Lindblad",41,"Racing Bulls",38,11,3],["Franco Colapinto",43,"Alpine",35,9,3],
-        ["Oliver Bearman",87,"Haas",23,4,6],["Gabriel Bortoleto",5,"Audi",14,4,2],["Nico Hülkenberg",27,"Audi",14,5,4],
-        ["Carlos Sainz",55,"Williams",11,5,3],["Esteban Ocon",31,"Haas",7,3,1],["Fernando Alonso",14,"Aston Martin",7,3,7],
-        ["Alex Albon",23,"Williams",5,2,8],["Rafael Câmara",51,"Haas",0,0,0],["Lance Stroll",18,"Aston Martin",0,0,14],
+        ["Kimi Antonelli",12,"Mercedes",427,20,1],["Max Verstappen",3,"Red Bull Racing",316,18,4],["George Russell",63,"Mercedes",282,18,3],
+        ["Lewis Hamilton",44,"Ferrari",275,21,1],["Lando Norris",1,"McLaren",274,18,4],["Charles Leclerc",16,"Ferrari",256,19,3],
+        ["Oscar Piastri",81,"McLaren",182,15,3],["Isack Hadjar",6,"Red Bull Racing",126,15,2],["Liam Lawson",30,"Racing Bulls",91,16,1],
+        ["Pierre Gasly",10,"Alpine",52,11,2],["Arvid Lindblad",41,"Racing Bulls",38,11,4],["Franco Colapinto",43,"Alpine",35,9,3],
+        ["Oliver Bearman",87,"Haas",23,4,6],["Gabriel Bortoleto",5,"Audi",15,5,2],["Nico Hülkenberg",27,"Audi",14,5,4],
+        ["Carlos Sainz",55,"Williams",11,5,3],["Esteban Ocon",31,"Haas",7,3,1],["Fernando Alonso",14,"Aston Martin",7,3,8],
+        ["Alex Albon",23,"Williams",5,2,8],["Rafael Câmara",51,"Haas",0,0,0],["Lance Stroll",18,"Aston Martin",0,0,15],
         ["Valtteri Bottas",77,"Cadillac",0,0,10],["Sergio Pérez",11,"Cadillac",0,0,6]
       ].map(([n,num,t,pt,pf,dnf]) => ({n, num, t, c:col[t], pt, pf, dnf, w:(stat[n]||{w:0}).w, p:(stat[n]||{p:0}).p}));
       const byName = Object.fromEntries(drivers.map(d => [d.n, d]));
-      // teammate head-to-heads after Round 21: [driver A, driver B, qualifying A-B, race A-B]
+      // teammate head-to-heads after Round 22: [driver A, driver B, qualifying A-B, race A-B]
       const h2h = [
-        ["Kimi Antonelli","George Russell",[12,9],[15,6]], ["Lewis Hamilton","Charles Leclerc",[9,12],[11,10]],
-        ["Max Verstappen","Isack Hadjar",[13,5],[15,3]], ["Lando Norris","Oscar Piastri",[14,7],[13,7]],
-        ["Liam Lawson","Arvid Lindblad",[10,8],[14,4]], ["Pierre Gasly","Franco Colapinto",[17,4],[12,8]],
-        ["Oliver Bearman","Esteban Ocon",[13,5],[10,7]], ["Oliver Bearman","Rafael Câmara",[1,1],[2,0]],
-        ["Nico Hülkenberg","Gabriel Bortoleto",[12,9],[12,9]],
-        ["Carlos Sainz","Alex Albon",[15,6],[11,9]], ["Fernando Alonso","Lance Stroll",[19,2],[11,4]],
-        ["Sergio Pérez","Valtteri Bottas",[12,9],[13,5]]
+        ["Kimi Antonelli","George Russell",[12,10],[16,6]], ["Lewis Hamilton","Charles Leclerc",[9,13],[12,10]],
+        ["Max Verstappen","Isack Hadjar",[13,6],[16,3]], ["Lando Norris","Oscar Piastri",[15,7],[13,8]],
+        ["Liam Lawson","Arvid Lindblad",[10,9],[15,4]], ["Pierre Gasly","Franco Colapinto",[18,4],[12,9]],
+        ["Oliver Bearman","Esteban Ocon",[13,5],[10,7]], ["Oliver Bearman","Rafael Câmara",[2,1],[3,0]],
+        ["Nico Hülkenberg","Gabriel Bortoleto",[12,10],[12,10]],
+        ["Carlos Sainz","Alex Albon",[16,6],[12,9]], ["Fernando Alonso","Lance Stroll",[20,2],[11,4]],
+        ["Sergio Pérez","Valtteri Bottas",[12,10],[14,5]]
       ];
       const mates = (x, y) => { for (const [a,b,q,r] of h2h) { if (a===x && b===y) return {q, r}; if (a===y && b===x) return {q:[q[1],q[0]], r:[r[1],r[0]]}; } return null; };
       const pics = (typeof photos !== "undefined") ? photos : {};
@@ -530,7 +530,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-s
         13:["Kimi Antonelli","George Russell","Max Verstappen"], 14:["Kimi Antonelli","Max Verstappen","Lando Norris"],
         15:["George Russell","Max Verstappen","Isack Hadjar"], 16:["Max Verstappen","Kimi Antonelli","Lewis Hamilton"],
         17:["Max Verstappen","Charles Leclerc","Kimi Antonelli"], 18:["Kimi Antonelli","Charles Leclerc","Max Verstappen"],
-        19:["Max Verstappen","Lewis Hamilton","Kimi Antonelli"], 20:["Lando Norris","Max Verstappen","Isack Hadjar"], 21:["Max Verstappen","Lando Norris","Oscar Piastri"]
+        19:["Max Verstappen","Lewis Hamilton","Kimi Antonelli"], 20:["Lando Norris","Max Verstappen","Isack Hadjar"], 21:["Max Verstappen","Lando Norris","Oscar Piastri"], 22:["Kimi Antonelli","George Russell","Oscar Piastri"]
       };
       window.PODS = pod;
       const gp = [25, 18, 15];
@@ -611,25 +611,26 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-s
     <div class="wrap">
       <span class="eyebrow">Standings</span>
       <h2>2026 Drivers’ Championship</h2>
-      <p class="st-sub">Standings after Round 21, the Las Vegas Grand Prix (21 Nov 2026). Kimi Antonelli clinched the title in Mexico City at 20 years and 68 days old, the youngest world champion in Formula 1 history. Max Verstappen’s win trimmed Antonelli’s lead to 98 points.</p>
+      <p class="st-sub">Standings after Round 22, the Qatar Grand Prix (29 Nov 2026). Kimi Antonelli clinched the title in Mexico City at 20 years and 68 days old, the youngest world champion in Formula 1 history, and has now won 10 races this season. Max Verstappen is guaranteed second place, 34 points clear of George Russell with one round left.</p>
       <div class="st-podium" id="stPodium"></div>
       <ol class="st-table" id="stTable"></ol>
       <div class="st-actions">
-        <button class="toggle" id="stToggle" type="button" aria-expanded="false" aria-controls="stTable"><span id="stLabel">Show positions 4–24</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button class="toggle" id="stToggle" type="button" aria-expanded="false" aria-controls="stTable"><span id="stLabel">Show positions 4–25</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
-      <p class="fine">Points as listed by RacingNews365 after Round 21, adjusted for post-race penalties. Drivers level on points are ordered by countback. Tsunoda, Ocon and Hirakawa scored points during the season and are not part of the lineups above.</p>
+      <p class="fine">Points as listed by Crash.net after Round 22, adjusted for post-race penalties. Drivers level on points are ordered by countback. Tsunoda, Ocon and Hirakawa scored points during the season and are not part of the lineups above.</p>
     </div>
     <script>
     document.addEventListener("DOMContentLoaded", function(){
       const standings = [
-        ["Kimi Antonelli","Mercedes",402],["Max Verstappen","Red Bull",304],["Lewis Hamilton","Ferrari",267],
-        ["George Russell","Mercedes",264],["Lando Norris","McLaren",264],["Charles Leclerc","Ferrari",250],
-        ["Oscar Piastri","McLaren",167],["Isack Hadjar","Red Bull",122],["Liam Lawson","Racing Bulls",89],
+        ["Kimi Antonelli","Mercedes",427],["Max Verstappen","Red Bull",316],["George Russell","Mercedes",282],
+        ["Lewis Hamilton","Ferrari",275],["Lando Norris","McLaren",274],["Charles Leclerc","Ferrari",256],
+        ["Oscar Piastri","McLaren",182],["Isack Hadjar","Red Bull",126],["Liam Lawson","Racing Bulls",91],
         ["Pierre Gasly","Alpine",52],["Arvid Lindblad","Racing Bulls",38],["Franco Colapinto","Alpine",35],
-        ["Oliver Bearman","Haas",23],["Gabriel Bortoleto","Audi",14],["Nico Hülkenberg","Audi",14],
+        ["Oliver Bearman","Haas",23],["Gabriel Bortoleto","Audi",15],["Nico Hülkenberg","Audi",14],
         ["Carlos Sainz","Williams",11],["Esteban Ocon","Haas",7],["Fernando Alonso","Aston Martin",7],
         ["Alex Albon","Williams",5],["Yuki Tsunoda","Racing Bulls",1],["Ryo Hirakawa","Haas",1],
-        ["Lance Stroll","Aston Martin",0],["Valtteri Bottas","Cadillac",0],["Sergio Pérez","Cadillac",0]
+        ["Lance Stroll","Aston Martin",0],["Valtteri Bottas","Cadillac",0],["Sergio Pérez","Cadillac",0],
+        ["Rafael Câmara","Haas",0]
       ];
       const colors = {"McLaren":"#ff8000","Mercedes":"#00d2be","Red Bull":"#3671c6","Ferrari":"#e8002d","Williams":"#005aff","Racing Bulls":"#6692ff","Aston Martin":"#229971","Haas":"#b6babd","Audi":"#f50537","Alpine":"#ff87bc","Cadillac":"#9a9aa8"};
       const pics = (typeof photos !== "undefined") ? photos : {};
@@ -659,7 +660,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-s
         const open = btn.getAttribute("aria-expanded") === "true";
         btn.setAttribute("aria-expanded", String(!open));
         list.hidden = open;
-        lab.textContent = open ? "Show positions 4–24" : "Hide positions 4–24";
+        lab.textContent = open ? "Show positions 4–25" : "Hide positions 4–25";
       });
     });
     </script>
@@ -673,25 +674,25 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-s
     <div class="wrap">
       <span class="eyebrow">Standings</span>
       <h2>2026 Constructors’ Championship</h2>
-      <p class="st-sub">Standings after Round 21, the Las Vegas Grand Prix (21 Nov 2026). Mercedes clinched their ninth constructors’ title in São Paulo, their first since 2021, completing the title double with Antonelli’s drivers’ crown. Ferrari are second, 149 points behind with two rounds left.</p>
+      <p class="st-sub">Standings after Round 22, the Qatar Grand Prix (29 Nov 2026). Mercedes clinched their ninth constructors’ title in São Paulo, their first since 2021, completing the title double with Antonelli’s drivers’ crown. Ferrari have secured second, 178 points behind. Red Bull and McLaren are level on 456 points, with Red Bull third because they have won more races.</p>
       <div class="st-podium" id="ctPodium"></div>
       <ol class="st-table" id="ctTable"></ol>
       <div class="st-actions">
         <button class="toggle" id="ctToggle" type="button" aria-expanded="false" aria-controls="ctTable"><span id="ctLabel">Show positions 4–11</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
-      <p class="fine">Points as listed by RacingNews365 after Round 21, adjusted for post-race penalties. The drivers shown for each team are those who have scored points for it this season.</p>
+      <p class="fine">Points as listed by Crash.net after Round 22, adjusted for post-race penalties. The drivers shown for each team are those who have scored points for it this season.</p>
     </div>
     <script>
     (function(){
       const standings = [
-        ["Mercedes","MER","Kimi Antonelli · George Russell",666,"#00d2be"],
-        ["Ferrari","FER","Lewis Hamilton · Charles Leclerc",517,"#e8002d"],
-        ["Red Bull Racing","RBR","Max Verstappen · Isack Hadjar",440,"#3671c6"],
-        ["McLaren","MCL","Lando Norris · Oscar Piastri",431,"#ff8000"],
-        ["Racing Bulls","RB","Liam Lawson · Arvid Lindblad",114,"#6692ff"],
+        ["Mercedes","MER","Kimi Antonelli · George Russell",709,"#00d2be"],
+        ["Ferrari","FER","Lewis Hamilton · Charles Leclerc",531,"#e8002d"],
+        ["Red Bull Racing","RBR","Max Verstappen · Isack Hadjar",456,"#3671c6"],
+        ["McLaren","MCL","Lando Norris · Oscar Piastri",456,"#ff8000"],
+        ["Racing Bulls","RB","Liam Lawson · Arvid Lindblad",116,"#6692ff"],
         ["Alpine","ALP","Pierre Gasly · Franco Colapinto",87,"#ff87bc"],
         ["Haas","HAA","Oliver Bearman · Esteban Ocon",31,"#b6babd"],
-        ["Audi","AUD","Gabriel Bortoleto · Nico Hülkenberg",28,"#f50537"],
+        ["Audi","AUD","Gabriel Bortoleto · Nico Hülkenberg",29,"#f50537"],
         ["Williams","WIL","Alex Albon · Carlos Sainz",16,"#005aff"],
         ["Aston Martin","AM","Fernando Alonso · Lance Stroll",7,"#229971"],
         ["Cadillac","CAD","Sergio Pérez · Valtteri Bottas",0,"#9a9aa8"]
